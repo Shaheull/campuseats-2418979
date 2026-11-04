@@ -178,3 +178,7 @@ start; }
 .form input, .form select { padding: 0.5rem; border: 1px solid #c5cbd3; border-radius: 8px; font: inherit; }
 .field-error { color: #b3261e; font-size: 0.85rem; margin: 0; }
 .error { border-left: 4px solid #b3261e; }
+
+.nav a { color: #fff; text-decoration: none; }
+.nav a.active { text-decoration: underline; }
+a.vendor-card { text-decoration: none; color: inherit; }

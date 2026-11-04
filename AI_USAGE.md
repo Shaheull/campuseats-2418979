@@ -20,6 +20,6 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: 1. Simple error handling + help convert from vendors.js into vendors.json for conveniences. 2. Personal feature: Recently viewed menu items. 
 - What I kept, changed or rejected, and why:
 
-  - Kept the fetch with AbortController and the reloadKey retry as it matches the lab sheet.
+  - Kept the fetch with AbortController and the reloadKey retry as intended in the lab sheet.
   - I also kept the cart total and badge count derived with reduce, not stored in state.
   - Built RecentItems as its own component for personal features, as in the rubric.

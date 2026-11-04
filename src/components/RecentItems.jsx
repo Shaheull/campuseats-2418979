@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+
 function RecentItems({ items, onClear }) {
   if (items.length === 0) return null
 
@@ -7,7 +9,7 @@ function RecentItems({ items, onClear }) {
       <ul>
         {items.map((item) => (
           <li key={item.id}>
-            {item.name} · RM {item.price.toFixed(2)}
+            <Link to={`/vendor/${item.vendorId}`}>{item.name}</Link> · RM {item.price.toFixed(2)}
           </li>
         ))}
       </ul>
