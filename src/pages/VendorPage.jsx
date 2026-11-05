@@ -5,13 +5,14 @@ import { Loading, ErrorMessage } from '../components/Status.jsx'
 import { useRecentItems } from '../hooks/useRecentItems.js'
 
 function VendorPage() {
-  const { id } = useParams()
+  const { id } = useParams()                                            // [HOOK] reads :id from the URL (a STRING)
   const { vendors, loading, error, reload } = useVendors()
   const { addRecent } = useRecentItems()
 
   if (loading) return <Loading />
   if (error) return <ErrorMessage message={error} onRetry={reload} />
 
+  // [DERIVED] [WATCH] ids are strings in the URL. If your ids are numbers, compare String(i.id) === id
   const vendor = vendors.find((v) => v.id === id)
 
   if (!vendor) {

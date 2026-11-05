@@ -4,12 +4,14 @@ import { useCart } from '../hooks/useCart.js'
 function MenuList({ items, onView }) {
   const { addToCart } = useCart()
 
+  // Empty state first
   if (items.length === 0) {
     return <p className="muted">No items on this menu yet.</p>
   }
 
   return (
     <div className="grid">
+      {/* [JSX] .map turns the array into cards. key = unique id, NEVER the index */}
       {items.map((item) => (
         <MenuItemCard key={item.id} item={item} onAdd={addToCart} onView={onView} />
       ))}

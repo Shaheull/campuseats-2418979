@@ -6,8 +6,10 @@ function MenuItemCard({ item, onAdd, onView }) {
  <h3>{item.name}</h3>
  <p className="muted">{item.description}</p>
  <p className="price">RM {item.price.toFixed(2)}</p>
- <button className="btn" disabled={!item.available} onClick={() => onAdd(item)}>
- {item.available ? 'Add to cart' : 'Sold out'}
+ <button className="btn"        // disabled when not available
+    disabled={!item.available} // [WATCH] arrow function! NOT onClick={onAdd(item)}
+    onClick={() => onAdd(item)}>    
+ {item.available ? 'Add to cart' : 'Sold out'}  {/* ternary: A or B */}
  </button>
  </article>
  )

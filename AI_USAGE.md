@@ -23,3 +23,24 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
   - Kept the fetch with AbortController and the reloadKey retry as intended in the lab sheet.
   - I also kept the cart total and badge count derived with reduce, not stored in state.
   - Built RecentItems as its own component for personal features, as in the rubric.
+
+## Week 4
+- Tool(s): Claude
+- What I asked for: Assistance was needed in carrying out each step in Lab for Week 4: creation of custom hooks (useLocalStorage, useVendors, and useCart), working with CartProvider context, and implementing routes out of the pages. I also proceed to use it for my feature (number 9): using the hook called useLocalStorage to save a history of viewed items on the homepage.
+- What was kept, changed or rejected with reasons:
+
+  - The cart context and the hook useCart was kept. Now the components Header, MenuList
+    and Cart page don’t require cart props.
+  - useLocalStorage should stay. It uses try/catch and saves cart even after refreshing
+      the page.
+  - The function of recently viewed items is kept. It was created through creating a hook
+    useRecentItems and a component RecentItems that we need.
+  - The strip with “recently viewed vendors” was rejected for the time being as the task
+    assigned in Week 4, does not mention it, and I was trying to minimize the number of
+    lines of code to explain it.
+- One failure of the AI and the fix:
+  - AI suggested deleting the file RecentlyViewed.jsx without indicating that my
+    component of recently needed vendors from Week 2 would stop working after that.
+    I discovered it was not updating anymore, and after asking about the reasons, I
+    decided not to use this option because the task from Week 4 refers only to recently
+    viewed items.

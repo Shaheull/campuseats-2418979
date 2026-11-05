@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 const MAHALLAHS = ['Ali', 'Aminah', 'Faruq', 'Asiah', 'Bilal', 'Hafsa', 'Uthman', 'Zubair']
 
+// [VALIDATE] plain function: values in, errors object out. {} = valid
 function validate(values) {
   const errors = {}
   if (values.name.trim().length < 3) errors.name = 'Enter your name (at least 3 characters).'
@@ -14,25 +15,29 @@ function validate(values) {
   return errors
 }
 
-function CheckoutForm({ onPlaceOrder }) {
+function CheckoutForm({ onPlaceOrder }) {                                           // function prop from the parent
+  // [STATE] one object for all fields, one object for errors
   const [values, setValues] = useState({ name: '', mahallah: '', pickupTime: '' })
   const [errors, setErrors] = useState({})
 
+  // [HANDLER] ONE handler for every input. The input's name="" must match a key
   function handleChange(event) {
     const { name, value } = event.target
     setValues((prev) => ({ ...prev, [name]: value }))
   }
 
+  // [HANDLER] submit
   function handleSubmit(event) {
-    event.preventDefault()
+    event.preventDefault()                  // [WATCH] stops the page reloading
     const found = validate(values)
-    setErrors(found)
-    if (Object.keys(found).length === 0) {
-      onPlaceOrder(values)
+    setErrors(found)                        // show the errors (or clear them)
+    if (Object.keys(found).length === 0) {  // no error keys = valid
+      onPlaceOrder(values)                  // send data UP to the parent
     }
   }
 
   return (
+    // [JSX] noValidate so OUR validation runs, not the browser's
     <form className="card form" onSubmit={handleSubmit} noValidate>
       <h3>Checkout</h3>
 

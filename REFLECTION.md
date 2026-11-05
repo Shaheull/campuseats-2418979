@@ -15,3 +15,5 @@ Answer each question in 1–3 sentences, in your own words.
 
 4. Name one benefit of splitting the UI into small components.
 - Small components make code easier to read, maintain, and reuse across different parts of the application.
+
+
