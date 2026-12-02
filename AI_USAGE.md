@@ -44,3 +44,19 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
     I discovered it was not updating anymore, and after asking about the reasons, I
     decided not to use this option because the task from Week 4 refers only to recently
     viewed items.
+
+## Week 5
+- Tool(s): Claude
+- What I asked for: Personal feature: Recently viewed menu items to be removed every time it is logged out.
+- What was kept, changed or rejected with reasons:
+
+  - Kept: Pairing `key` and `value` inside a single `{ key, value }` state object in `useLocalStorage.js` (`[STATE]`), resetting state during render when `key` changes (`if (state.key !== key)`), writing to `localStorage` inside `useEffect` using `state.key` (not the live `key` prop), passing `null` as the key when there is no signed-in `user` in `useRecentItems.js`, and exporting `clearRecentItems(uid)` for `Header`'s `handleLogout`.
+  - changed: Reviewed and tailored the naming, comments, and `addRecent` / `clearRecent` helpers in `useRecentItems.js` to fit my project structure and `Header` logout flow.
+  - Reasons:
+    - Storing `{ key, value }` together in `useLocalStorage.js` ensures the `useEffect` saver writes the value back to the *previous* `state.key` rather than accidentally writing User A's or the previous state's value under User B's new key when switching accounts or logging out.
+    - Using `key === null` for guests (and while Firebase `loading` hasn't resolved to a user) prevents guest browsing from reading or writing `ce-recent-<uid>` entries in `localStorage`.
+    - Filtering out `item.id` before prepending `item` and calling `.slice(0, 5)` in `addRecent` keeps the list ordered newest-first with no duplicates and a cap of 5 items, while `clearRecentItems(uid)` removes `ce-recent-<uid>` on logout.
+  - What I learned:
+    - How to scope client-side `localStorage` persistence per authenticated user via `user.uid` (`ce-recent-<uid>`) while keeping guest behavior isolated.
+    - Why synchronizing hook state when a dynamic key changes (such as login, logout, or switching accounts) requires care so stale values do not leak across users or get written to the wrong key.
+    - How to compose a custom hook (`useRecentItems`) on top of `useLocalStorage` and `useAuth` without duplicating auth state inside the hook.
