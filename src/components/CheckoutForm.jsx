@@ -15,9 +15,9 @@ function validate(values) {
   return errors
 }
 
-function CheckoutForm({ onPlaceOrder }) {                                           // function prop from the parent
+function CheckoutForm({ defaultName = '', onPlaceOrder }) {                                           // function prop from the parent
   // [STATE] one object for all fields, one object for errors
-  const [values, setValues] = useState({ name: '', mahallah: '', pickupTime: '' })
+  const [values, setValues] = useState({ name: defaultName, mahallah: '', pickupTime: '' })
   const [errors, setErrors] = useState({})
 
   // [HANDLER] ONE handler for every input. The input's name="" must match a key

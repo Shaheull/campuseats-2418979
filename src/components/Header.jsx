@@ -2,7 +2,6 @@ import { NavLink } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
 import { useNavigate } from 'react-router'
 import { useAuth } from '../hooks/useAuth.js'
-import { clearRecentItems } from '../hooks/useRecentItems.js'
 
 function Header() {
   const { count } = useCart()
@@ -11,7 +10,6 @@ function Header() {
   const navigate = useNavigate()
 
   async function handleLogout() {
-  if (user) clearRecentItems(user.uid)   // remove ce-recent-<uid> before logging out
   await logout()
   navigate('/')
   }

@@ -2,14 +2,25 @@ import { Link, useNavigate } from 'react-router'
 import CartItem from '../components/CartItem.jsx'
 import CheckoutForm from '../components/CheckoutForm.jsx'
 import { useCart } from '../hooks/useCart.js'
+import { useState } from 'react'
+import { useAuth } from '../hooks/useAuth.js'
+import { placeOrders } from '../services/orders.js'
 
 function CartPage() {
-  const { cart, total, placeOrder } = useCart()
+  const { cart, count, total, changeQty, removeFromCart, clearCart } = useCart()
+  const { user } = useAuth()
+  const [error, setError] = useState('')
   const navigate = useNavigate()
 
-  function handlePlaceOrder(details) {
-    placeOrder(details)
+  async function handlePlaceOrder(details) {
+  setError('')
+  try {
+  await placeOrders(user, cart, details)
+    clearCart()
     navigate('/orders')
+  } catch (err) {
+  setError(`Could not place the order: ${err.message}`)
+  }
   }
 
   if (cart.length === 0) {

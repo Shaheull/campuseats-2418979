@@ -60,3 +60,14 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
     - How to scope client-side `localStorage` persistence per authenticated user via `user.uid` (`ce-recent-<uid>`) while keeping guest behavior isolated.
     - Why synchronizing hook state when a dynamic key changes (such as login, logout, or switching accounts) requires care so stale values do not leak across users or get written to the wrong key.
     - How to compose a custom hook (`useRecentItems`) on top of `useLocalStorage` and `useAuth` without duplicating auth state inside the hook.
+
+## Week 6
+- Tool(s): Claude
+- What I asked for: Help building the personal feature: storing the list in recent/{uid}, newest first, no duplicates, max 5, live with onSnapshot.
+- What was kept, changed or rejected with reasons:
+
+  - Left the Firestore code in a separate service file (services/recent.js), as requested by the lab, to make the hook straightforward.
+  - Left onSnapshot within useEffect with the unsubscribe logic in case of unmounting the component and did not add another setItems call because the listener keeps updating the list automatically. 
+  - Kept saving only four fields (id, name, price, and vendorId), since Firestore would not save any item that contained undefined values.
+  - Removed the Week 5 clearRecentItems function along with the related import from Header.jsx so that the items can stay permanently in the list because it needs to be there once the user logs in again on a different browser.
+  - Replaced the Week 5 version of useRecentItems with another version that works completely.

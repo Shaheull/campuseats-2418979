@@ -1,29 +1,44 @@
-// PERSONAL FEATURE (digit 9, Week 5): recently viewed items PER USER.
-// Key ends in the user's uid: ce-recent-<uid>. Guests: nothing is read or saved.
-import { useLocalStorage } from './useLocalStorage.js'
+// PERSONAL FEATURE (digit 9, Week 6): recently viewed items stored in Firestore at recent/{uid}.
+// Newest first, no duplicates, max 5. Live with onSnapshot, so two browsers show the same list.
+import { useEffect, useState } from 'react'
 import { useAuth } from './useAuth.js'
-
-const keyFor = (uid) => 'ce-recent-' + uid
-
-// Called from Header's handleLogout: removes that user's saved list.
-export function clearRecentItems(uid) {
-  localStorage.removeItem(keyFor(uid))
-}
+import { subscribeToRecent, saveRecent } from '../services/recent.js'
 
 export function useRecentItems() {
   const { user } = useAuth()
-  // guest (or Firebase still loading) -> null key -> nothing saved
-  const [items, setItems] = useLocalStorage(user ? keyFor(user.uid) : null, [])
+  const uid = user?.uid                                  // undefined for guests
+  // remember WHOSE list this is, so A's list is never shown to B (or a guest)
+  const [data, setData] = useState({ uid: null, items: [] })
+  const [error, setError] = useState(null)
 
-  // newest first, no duplicates, max 5
+  // READ: subscribe in useEffect, unsubscribe in the cleanup
+  useEffect(() => {
+    if (!uid) return                                     // guests: no listener
+    const unsubscribe = subscribeToRecent(
+      uid,
+      (items) => setData({ uid, items }),
+      (err) => setError(err.message),
+    )
+    return unsubscribe
+  }, [uid])
+
+  // DERIVED: only show the list if it belongs to the current user
+  const items = data.uid === uid ? data.items : []
+
+  // WRITE (event handler): compute the new list, save it. No setItems here:
+  // the listener above brings the saved list back by itself.
   function addRecent(item) {
-    if (!user) return                                    // guests are not tracked
-    setItems((prev) => [item, ...prev.filter((i) => i.id !== item.id)].slice(0, 5))
+    if (!uid) return                                     // guests are not tracked
+    if (items[0]?.id === item.id) return                 // already the newest: skip the write
+    const entry = { id: item.id, name: item.name, price: item.price, vendorId: item.vendorId }
+    const next = [entry, ...items.filter((i) => i.id !== entry.id)].slice(0, 5)
+    saveRecent(uid, next).catch((err) => setError(err.message))
   }
 
   function clearRecent() {
-    setItems([])                                         // the Clear button
+    if (!uid) return
+    saveRecent(uid, []).catch((err) => setError(err.message))
   }
 
-  return { items, addRecent, clearRecent }
+  return { items, error, addRecent, clearRecent }
 }

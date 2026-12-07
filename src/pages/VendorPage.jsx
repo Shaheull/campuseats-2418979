@@ -1,33 +1,27 @@
 import { Link, useParams } from 'react-router'
-import { useVendors } from '../hooks/useVendors.js'
+import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 import { useRecentItems } from '../hooks/useRecentItems.js'
 
 function VendorPage() {
-  const { id } = useParams()                                            // [HOOK] reads :id from the URL (a STRING)
-  const { vendors, loading, error, reload } = useVendors()
+  const { id } = useParams()
+  const { vendor, menu, loading, error } = useVendor(id)
   const { addRecent } = useRecentItems()
 
   if (loading) return <Loading />
-  if (error) return <ErrorMessage message={error} onRetry={reload} />
+  if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
+  if (!vendor) return <p>Vendor not found. <Link to="/">Back to vendors</Link></p>
 
-  // [DERIVED] [WATCH] ids are strings in the URL. If your ids are numbers, compare String(i.id) === id
-  const vendor = vendors.find((v) => v.id === id)
-
-  if (!vendor) {
-    return (
-      <div className="card">
-        <h2>Vendor not found</h2>
-        <p><Link to="/">Back to vendors</Link></p>
-      </div>
-    )
-  }
+  // Each cart line must know its vendor, so orders can be split per vendor.
+  const items = menu.map((item) => ({ ...item, vendorName: vendor.name }))
 
   return (
     <section>
-      <h2 className="section-title">Menu: {vendor.name}</h2>
-      <MenuList items={vendor.menu} onView={(item) => addRecent({ ...item, vendorId: vendor.id })} />
+      <p><Link to="/">← All vendors</Link></p>
+      <h2 className="section-title">{vendor.name}</h2>
+      <p className="muted">{vendor.location} · {vendor.openHours}</p>
+      <MenuList items={items} onView={(item) => addRecent(item)} />
     </section>
   )
 }

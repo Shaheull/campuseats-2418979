@@ -121,6 +121,10 @@ a.card:hover { border-color: var(--green-light); }
 .status-steps li { padding: 0.15rem 0.6rem; border-radius: 999px; background: #eef0f3; color: var(--muted); font-size: 0.8rem; font-weight: 600; }
 .status-steps li.done { background: var(--green); color: #fff; }
 
+.order-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.6rem; }
+.order-actions input { width: auto; }
+.btn-small { padding: 0.3rem 0.8rem; font-size: 0.85rem; }
+
 /* Week 7 additions */
 .row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .btn-small { width: auto; padding: 0.4rem 0.8rem; }
