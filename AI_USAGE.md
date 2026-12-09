@@ -71,3 +71,18 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
   - Kept saving only four fields (id, name, price, and vendorId), since Firestore would not save any item that contained undefined values.
   - Removed the Week 5 clearRecentItems function along with the related import from Header.jsx so that the items can stay permanently in the list because it needs to be there once the user logs in again on a different browser.
   - Replaced the Week 5 version of useRecentItems with another version that works completely.
+
+## Week 7
+- Tool(s): Claude
+
+- What I asked for:
+  - Help with my personal feature (digit 9, Recently viewed): a security rule for recent/{uid} so only that user can read and write their list.
+  - How to use the Rules Playground: picking the signed-in user by pasting their UID, and the difference between a document ID and a UID.
+  - Help fixing errors: a "Null value error" in the Playground, an empty vendor dashboard, vendor orders not showing, and a display bug in the Incoming orders list.
+
+- What I kept, changed or rejected, and why:
+  - Kept the rule match /recent/{uid} { allow read, write: if isUser(uid); } because it uses the isUser helper already in my firestore.rules, and I tested it in the Playground: the owner is allowed, another user is denied.
+  - Checked each Playground result myself using real UIDs from Authentication and real document IDs from the Data tab.
+
+- One thing that went wrong and how I fixed it:
+  - In the vendor dashboard, the order items showed as "1× $ {i.name}" instead of the real names. The cause was my own copy from the lab sheet PDF: the long line wrapped in the middle of ${i.name}, so a space ended up between $ and {. JavaScript only treats ${...} as a placeholder when they touch. I put the whole line back together on one line and checked OrdersPage.jsx for the same problem.

@@ -49,3 +49,51 @@ Answer each question in 1–3 sentences, in your own words.
             onError,
         )
       }
+
+# Week 7 reflection
+1.  allow update: if signedIn()
+      && resource.data.vendorOwnerUid == request.auth.uid
+      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+
+    - This is the rule that lets a vendor change an order's status.
+    - `allow update` is used when someone edits an existing order with `updateDoc`.
+    - `signedIn()` is `request.auth != null`, so guests and users that aren't signed in cannot proceed. 
+    - The second line compares `resource.data.vendorOwnerUid`, which is the order as it is stored now, with the uid of the person making the request.
+    - Only the owner of the shop that received the order passes, so a student or another vendor is stopped by this line.
+    - The third line `request.resource.data`, the order as it would be after the update, and `diff(...)` compares it with the stored order. 
+    - `affectedKeys()` is the list of fields that changed, and `hasOnly(['status'])` means status is the only one. 
+    - So even the real owner cannot change the total, the items or the student.
+    - All three conditions are joined with `&&`, so all of them must be true or Firestore answers permission-denied.
+
+2. 
+    (a) users/{uid}
+    - Who can Read: The user themself, or an admin.
+    - Who can write: Create: the user, only with role 'student'. Update: an admin, or the user if the role is not changed. Delete: admin only.   (b) vendors/{id}
+    - Who can Read: Anyone, for approved shops (queries must use approved == true). The owner can read their own shop even if not approved. Admin reads all.
+    - Who can write: Create: admin, or a signed-in user applying for their own shop with approved false. Update: admin, or the owner if approved and ownerUid are not changed. Delete: admin only.
+    (c) vendors/{id}/menu/{itemId}
+    - Who can Read: Anyone (read is open).
+    - Who can Write: Admin, or the owner of that shop.
+    (d) orders/{id}
+    - Who can Read: The student who placed it, the vendor who owns the shop, or an admin.
+    - Who can Write: Create: a signed-in student for themselves, status 'Received', and the correct vendorOwnerUid. Update: the vendor owner (only status changes), or the student (only pickupTime, only while Received). Delete: the student, only while Received.
+    (e) recent/{uid}
+    - Who can Read: Only that user.
+    - Who can Write: Only that user.
+
+3.  - React and RoleRoute run inside the browser, and the browser belongs to the user.
+    - A student can open F12, or write their own script using the same Firebase config, and call `updateDoc` on a menu item directly without ever seeing my dashboard buttons.
+    - Hiding a button only makes the interface tidy. 
+    - What actually stops the student is the Firestore Security Rules, which run on Google's servers on every request, where the user cannot change them.
+    - The menu rule only allows a write if `vendorOwner(vendorId)` equals `request.auth.uid`, or the user is an admin.
+    - A student's uid does not match, so the request fails with permission-denied.
+    - I proved this in the Rules Playground and by running `updateDoc` as a student in the console.
+
+    - Both React and RoleRoute are client-side and therefore under the student's control.
+    - They can manually open F12 or write their own script, using identical Firebase configuration to the code, and run the `updateDoc()` function on a menu item, never even viewing my dashboard button.
+    - Concealing buttons simply leads to a clean UI.
+    - However, it is the Firestore Security Rules that truly prevent a student from making changes.
+    - These are hosted on Google servers and are therefore inaccessible for amendment by the user.
+    - The menu security rule permits a student to write data only if the value of `vendorOwner(vendorId)` is identical to that of `request.auth.uid` or if the user is an admin.
+    - As the student's uid differs, students are denied permission to make updates. 
+    - This is confirmed through Rules Playground, and also by executing the `updateDoc()` function as a student in the console.

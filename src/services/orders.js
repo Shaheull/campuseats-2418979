@@ -1,6 +1,8 @@
 import { collection, doc, onSnapshot, query, where, serverTimestamp, writeBatch, updateDoc, deleteDoc } from 'firebase/firestore'
 import { db } from '../firebase.js'
 
+export const STATUSES = ['Received', 'Preparing', 'Ready', 'Collected']
+
 // Update: change ONE field. The other fields of the order stay as they are.
 export function changePickupTime(orderId, pickupTime) {
     return updateDoc(doc(db, 'orders', orderId), { pickupTime })
@@ -30,6 +32,7 @@ mahallah: details.mahallah,
 pickupTime: details.pickupTime,
 vendorId,
 vendorName: lines[0].item.vendorName,
+vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
 items: lines.map(({ item, qty }) => ({ itemId: item.id, name: item.name, price: item.price, qty })),
 total: lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0),
 status: 'Received',
@@ -38,6 +41,14 @@ createdAt: serverTimestamp(),
 }
 await batch.commit()
 }
+
+export function subscribeToVendorOrders(ownerUid, onData, onError) {
+    const q = query(collection(db, 'orders'), where('vendorOwnerUid', '==', ownerUid))
+    return onSnapshot(q, (s) => onData(s.docs.map((d) => ({ id: d.id, ...d.data() }))), onError)
+}
+
+export const updateOrderStatus = (orderId, status) => updateDoc(doc(db, 'orders', orderId), { status })
+
 export function subscribeToMyOrders(uid, onData, onError) {
 const q = query(collection(db, 'orders'), where('studentUid', '==', uid))
 return onSnapshot(
@@ -51,7 +62,6 @@ return onSnapshot(
           (a.createdAt?.toMillis?.() ?? Date.now()),
       )
       onData(orders)
-    },
-onError,
+    }, onError,
 )
 }
