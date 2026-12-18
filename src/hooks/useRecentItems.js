@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from './useAuth.js'
 import { subscribeToRecent, saveRecent } from '../services/recent.js'
+import { addRecentItem } from '../features.js'
 
 export function useRecentItems() {
   const { user } = useAuth()
@@ -30,8 +31,7 @@ export function useRecentItems() {
   function addRecent(item) {
     if (!uid) return                                     // guests are not tracked
     if (items[0]?.id === item.id) return                 // already the newest: skip the write
-    const entry = { id: item.id, name: item.name, price: item.price, vendorId: item.vendorId }
-    const next = [entry, ...items.filter((i) => i.id !== entry.id)].slice(0, 5)
+    const next = addRecentItem(items, item)
     saveRecent(uid, next).catch((err) => setError(err.message))
   }
 
