@@ -68,15 +68,22 @@ Answer each question in 1–3 sentences, in your own words.
 2. 
     (a) users/{uid}
     - Who can Read: The user themself, or an admin.
-    - Who can write: Create: the user, only with role 'student'. Update: an admin, or the user if the role is not changed. Delete: admin only.   (b) vendors/{id}
+    - Who can write:    - Create: the user, only with role 'student'. 
+                        - Update: an admin, or the user if the role is not changed. 
+                        - Delete: admin only.   
+    (b) vendors/{id}
     - Who can Read: Anyone, for approved shops (queries must use approved == true). The owner can read their own shop even if not approved. Admin reads all.
-    - Who can write: Create: admin, or a signed-in user applying for their own shop with approved false. Update: admin, or the owner if approved and ownerUid are not changed. Delete: admin only.
+    - Who can write:    - Create: admin, or a signed-in user applying for their own shop with approved false. 
+                        - Update: admin, or the owner if approved and ownerUid are not changed. 
+                        - Delete: admin only.
     (c) vendors/{id}/menu/{itemId}
     - Who can Read: Anyone (read is open).
     - Who can Write: Admin, or the owner of that shop.
     (d) orders/{id}
     - Who can Read: The student who placed it, the vendor who owns the shop, or an admin.
-    - Who can Write: Create: a signed-in student for themselves, status 'Received', and the correct vendorOwnerUid. Update: the vendor owner (only status changes), or the student (only pickupTime, only while Received). Delete: the student, only while Received.
+    - Who can Write:    - Create: a signed-in student for themselves, status 'Received', and the correct vendorOwnerUid. 
+                        - Update: the vendor owner (only status changes), or the student (only pickupTime, only while Received). 
+                        - Delete: the student, only while Received.
     (e) recent/{uid}
     - Who can Read: Only that user.
     - Who can Write: Only that user.
@@ -97,3 +104,5 @@ Answer each question in 1–3 sentences, in your own words.
     - The menu security rule permits a student to write data only if the value of `vendorOwner(vendorId)` is identical to that of `request.auth.uid` or if the user is an admin.
     - As the student's uid differs, students are denied permission to make updates. 
     - This is confirmed through Rules Playground, and also by executing the `updateDoc()` function as a student in the console.
+
+# Week 8 reflection

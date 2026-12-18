@@ -86,3 +86,5 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 
 - One thing that went wrong and how I fixed it:
   - In the vendor dashboard, the order items showed as "1× $ {i.name}" instead of the real names. The cause was my own copy from the lab sheet PDF: the long line wrapped in the middle of ${i.name}, so a space ended up between $ and {. JavaScript only treats ${...} as a placeholder when they touch. I put the whole line back together on one line and checked OrdersPage.jsx for the same problem.
+
+## Week 8
