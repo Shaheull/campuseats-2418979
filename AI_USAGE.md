@@ -88,3 +88,19 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
   - In the vendor dashboard, the order items showed as "1× $ {i.name}" instead of the real names. The cause was my own copy from the lab sheet PDF: the long line wrapped in the middle of ${i.name}, so a space ended up between $ and {. JavaScript only treats ${...} as a placeholder when they touch. I put the whole line back together on one line and checked OrdersPage.jsx for the same problem.
 
 ## Week 8
+- Tool(s): Claude
+
+- What I asked for:
+  - Help with my personal feature (digit 9, Recently viewed).
+  - Help fixing Firebase CLI deploy errors (expired login, project not found, "no site name or target name", and "Failed to make request").
+  - Help fixing "Placed Invalid Date" on the Orders page.
+
+- What I kept, changed or rejected, and why:
+  - Kept addRecentItem in src/features.js and its 5 tests, because it keeps the list logic free of React and Firebase, and it covers the edge cases the lab asks for (max 5, original list not changed).
+  - Changed useRecentItems.js to call addRecentItem, so the logic is in one place and the tests test the real code.
+
+- One thing the AI got wrong and how I fixed it:
+  - The AI gave me the line import { addRecentItem } from '../services/../features.js' for useRecentItems.js, which is a confusing path. The correct path from src/hooks is '../features.js'. I corrected it before using it.
+  - The Orders page showed "Placed Invalid Date". The page still used the field placedAt, and my new Week 6 list sat after the old one in the same function, so it was never rendered. I merged it into one return and used createdAt.
+  - Deploying failed several times. The AI's first suggestion for "no site name" was that the project was not selected, but the real cause was network account problem since it was okay after i changed to my mobile hostpot.
+  - The AI also gave a confusing import path ('../services/../features.js') in one answer. I used the correct path, '../features.js'.

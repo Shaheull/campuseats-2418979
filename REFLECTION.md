@@ -106,3 +106,26 @@ Answer each question in 1–3 sentences, in your own words.
     - This is confirmed through Rules Playground, and also by executing the `updateDoc()` function as a student in the console.
 
 # Week 8 reflection
+
+1. 15 tests across four files, run with `npm run test:run`:
+    - validation.test.js: This test suite checks the ‘validateCheckout’ function. For a fully completed order there are no errors raised. However, if the form is left blank then errors are raised for name, mahallah and pickupTime. Orders with a pickup time of 23:15 are also rejected. This test would identify issues where users alter opening times and/or fail to check a particular field – allowing inappropriate orders to pass through.
+
+    - MenuItemCard.test.jsx: This test suite confirms that both name and price (to 2 decimal places) are displayed, and that ‘Add to cart’ invokes the onAdd function passing in the relevant menu item. It also confirms that for items which are sold out the ‘Add to cart’ button is disabled. This test would recognise both incorrect pricing information and buttons which add sold out items to customers’ shopping carts.
+
+    - ProtectedRoute.test.jsx: Using a mock ‘useAuth’, unauthenticated users are redirected to the log-in page and authenticated users view the relevant page. This test would recognise where unauthenticated users can view both /cart and /orders – which should not be permitted.
+
+    - features.test.js: This test suite verifies that ‘addRecentItem’ works correctly. Newest items appear first and there are no duplicate entries – with a limit of just 5 items. Importantly, the original array is not modified and only 4 properties are saved. The "maximum of 5" and ‘original array not modified’ tests represent my own test scenarios. They would recognise when the recent items list never ends (for example) or where the original array is modified and therefore React does not re-render.
+
+2.
+- Setting up: I executed ‘firebase login’ and ‘firebase init hosting’ for my project, specifying public folder ‘dist’, single page app (Yes) and GitHub (No). I also inserted my rewrite rule `"source": "**"` into index.html and my firestore.rules into firebase.json. Finally I executed ‘npm run deploy’ to both build and upload my app. My app can then be accessed using https://campuseats-2418979.web.app/
+
+- Issue: My second attempt to deploy using ‘npm run deploy’ failed. Initially, I was told that my login details were invalid – which I re-established using ‘firebase login --reauth’. Later I received an error relating to ‘resolving hosting target of a site with no site name’ as my project did not have a Hosting site (as the ‘firebase init hosting’ process had failed). Subsequently I was informed that ‘firebase init’ could not access my project and then ‘Failed to make request’ to Google’s API’s. Only after I consulted AI did I discover what was wrong. It suggested I try connecting to a mobile hot-spot to resolve the issue. I then successfully deployed my app which worked (without 404) at /orders. 
+- Whilst investigating further I also identified an issue with my Orders page which indicated ‘Placed Invalid Date’ – as my OrdersPage.jsx was still accessing an old ‘placedAt’ field from Week 4, whilst orders in Firestore use a ‘createdAt’ field. I updated my code to use ‘order.createdAt.toDate()’ (and added a ‘just now’ value to display where the server’s order creation time is still null) and re-deployed.
+
+3.Adding to cart
+- In week 7 I also added a ‘vendorOwnerUid’ to each cart item (when adding to cart) and cart data is stored in local storage. 
+- Later I updated the ‘ownerUid’ for a shop and at this point there were items in customers carts which still had ‘vendorOwnerUid: null’. 
+- Consequently, new orders were created (and stored) without an owner and so were not displayed on vendors dashboards. 
+- I would not store an owners UID with cart items. Instead, I would store just a ‘vendorId’ for each cart item and then retrieve the relevant owner information from the vendor’s data when placing an order (placeOrders). 
+- This ensures that the most up-to-date owner is always used and stops old carts affecting a vendors dashboard.
+
